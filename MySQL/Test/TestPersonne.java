@@ -62,6 +62,7 @@ public class TestPersonne {
         assertEquals("Stanley",l.get(0).getPrenom());
     }
 
+    @Test
     public void testSaveNew() throws SQLException{
         Personne p6 = new Personne("A", "B");
         assertEquals(-1, p6.getId());
@@ -70,6 +71,7 @@ public class TestPersonne {
         assertEquals(5, Personne.findAll().size());
     }
 
+    @Test
     public void testUpdate() throws SQLException{
         p1.setPrenom("Steve");
         p1.save();
@@ -77,6 +79,7 @@ public class TestPersonne {
         assertEquals("Steve", Personne.findById(p1.getId()).getPrenom());
     }
 
+    @Test
     public void testDelete()throws SQLException{
         int ancienId = p3.getId();
         p3.delete();
