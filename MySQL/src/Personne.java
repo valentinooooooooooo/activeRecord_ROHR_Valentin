@@ -1,0 +1,64 @@
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+
+public class Personne {
+    private int id;
+    private String nom;
+    private String prenom;
+
+
+    int getId(){
+        return id;
+    }
+
+    String getNom(){
+        return nom;
+    }
+
+    String getPrenom(){
+        return prenom;
+    }
+
+    public Personne(String n, String p) {
+        this.nom = n;
+        this.prenom = p;
+        this.id = -1;
+    }
+
+
+    public ArrayList<Personne> findAll(){
+
+    }
+
+
+    public Personne findById(int id) throws SQLException {
+        Connection connect = DBConnection.getConnection();
+        PreparedStatement pr = connect.prepareStatement("SELECT * FROM personne WHERE id = ?");
+        pr.setInt(1, id);
+        ResultSet rs = pr.executeQuery();
+        if (rs.next()) {
+            Personne p = new Personne(rs.getString("nom"), rs.getString("prenom"));
+            p.id = rs.getInt("id");
+            return p;
+        }
+        return null;
+    }
+
+    public ArrayList<Personne> findByName(String nom) throws SQLException {
+        Connection connect = DBConnection.getConnection();
+        ArrayList<Personne> lp = new ArrayList<Personne>();
+        PreparedStatement pr = connect.prepareStatement("SELECT * FROM personne WHERE name = ?");
+        pr.setString(1, nom);
+        ResultSet rs = pr.executeQuery();
+        if (rs.next()) {
+            Personne p = new Personne(rs.getString("nom"), rs.getString("prenom"));
+            p.id = rs.getInt("id");
+            lp.add(p);
+        }
+        return lp;
+    }
+
+}
