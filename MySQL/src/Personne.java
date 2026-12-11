@@ -1,7 +1,4 @@
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 
 public class Personne {
@@ -71,4 +68,19 @@ public class Personne {
         return lp;
     }
 
+
+    public static void createTable() throws SQLException{
+        Connection c = DBConnection.getConnection();
+        String sql  = "CREATE TABLE personne (" + "id INT NOT NULL AUTO_INCREMENT," +
+                "nom VARCHAR(40) NOT NULL," + "prenom VARCHAR(40) NOT NULL," +
+                "PRIMARY KEY (id))";
+        Statement s = c.createStatement();
+        s.executeUpdate(sql);
+    }
+
+    public void deleteTable() throws SQLException{
+        Connection c = DBConnection.getConnection();
+        Statement s = c.createStatement();
+        s.executeUpdate("DROP TABLE IF EXISTS personne");
+    }
 }
