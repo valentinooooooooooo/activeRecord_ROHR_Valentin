@@ -29,12 +29,22 @@ public class Personne {
     }
 
 
-    public ArrayList<Personne> findAll(){
+    public static ArrayList<Personne> findAll() throws SQLException {
+        ArrayList<Personne> lp = new ArrayList<Personne>();
+        Connection c = DBConnection.getConnection();
+        PreparedStatement pr = c.prepareStatement("SELECT * FROM personne");
+        ResultSet rs = pr.executeQuery();
+        while(rs.next()){
+            Personne p = new Personne(rs.getString("nom"), rs.getString("prenom"));
+            p.id = rs.getInt("id");
+            lp.add(p);
+        }
+        return lp;
 
     }
 
 
-    public Personne findById(int id) throws SQLException {
+    public static Personne findById(int id) throws SQLException {
         Connection connect = DBConnection.getConnection();
         PreparedStatement pr = connect.prepareStatement("SELECT * FROM personne WHERE id = ?");
         pr.setInt(1, id);
@@ -47,13 +57,13 @@ public class Personne {
         return null;
     }
 
-    public ArrayList<Personne> findByName(String nom) throws SQLException {
+    public static ArrayList<Personne> findByName(String nom) throws SQLException {
         Connection connect = DBConnection.getConnection();
         ArrayList<Personne> lp = new ArrayList<Personne>();
-        PreparedStatement pr = connect.prepareStatement("SELECT * FROM personne WHERE name = ?");
+        PreparedStatement pr = connect.prepareStatement("SELECT * FROM personne WHERE nom = ?");
         pr.setString(1, nom);
         ResultSet rs = pr.executeQuery();
-        if (rs.next()) {
+        while (rs.next()) {
             Personne p = new Personne(rs.getString("nom"), rs.getString("prenom"));
             p.id = rs.getInt("id");
             lp.add(p);
