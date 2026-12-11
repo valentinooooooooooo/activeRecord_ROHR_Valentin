@@ -11,9 +11,9 @@ public class TestPersonne {
 
     @BeforeEach
     public void setUp()throws SQLException{
-        DBConnection.getConnection("testpersonne2");
-        Personne.createTable();;
+        DBConnection.setNomDB("testpersonne2");
         Personne.deleteTable();
+        Personne.createTable();
 
         p1 = new Personne("Spielberg", "Steven");
         p2 = new Personne("Scott", "Ridley");

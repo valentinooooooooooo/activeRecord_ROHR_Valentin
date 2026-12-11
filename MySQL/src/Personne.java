@@ -19,6 +19,10 @@ public class Personne {
         return prenom;
     }
 
+    void setNom() {this.nom = nom;}
+
+    void setPrenom() {this.prenom = prenom;}
+
     public Personne(String n, String p) {
         this.nom = n;
         this.prenom = p;
@@ -83,4 +87,44 @@ public class Personne {
         Statement s = c.createStatement();
         s.executeUpdate("DROP TABLE IF EXISTS personne");
     }
+
+    public void delete() throws SQLException{
+        Connection c = DBConnection.getConnection();
+        PreparedStatement pr = c.prepareStatement("DELETE FROM personne WHERE id = ?");
+        pr.setInt(1, this.id);
+        pr.executeUpdate();
+        this.id = -1;
+    }
+
+    public void save() throws SQLException{
+        if (this.id == -1){
+            saveNew();
+        } else {
+            update();
+        }
+    }
+
+    private void saveNew() throws SQLException{
+        Connection c = DBConnection.getConnection();
+        PreparedStatement pr = c.prepareStatement("INSERT INTO personne (nom, prenom) VALUES (?,?)",
+                Statement.RETURN_GENERATED_KEYS);
+        pr.setString(1, this.nom);
+        pr.setString(2, this.prenom);
+        pr.executeUpdate();
+        ResultSet rs = pr.getGeneratedKeys();
+        if(rs.next()){
+            this.id = rs.getInt(1);
+        }
+    }
+
+    private void update() throws SQLException{
+        Connection c = DBConnection.getConnection();
+        PreparedStatement pr = c.prepareStatement("UPDATE personne SET nom = ?, prenom = ? WHERE id = ?");
+        pr.setString(1, this.nom);
+        pr.setString(2, this.prenom);
+        pr.setInt(3, this.id);
+        pr.executeUpdate();
+    }
+
+
 }
