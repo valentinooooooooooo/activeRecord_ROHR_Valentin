@@ -78,7 +78,7 @@ public class Personne {
         s.executeUpdate(sql);
     }
 
-    public void deleteTable() throws SQLException{
+    public static void deleteTable() throws SQLException{
         Connection c = DBConnection.getConnection();
         Statement s = c.createStatement();
         s.executeUpdate("DROP TABLE IF EXISTS personne");
