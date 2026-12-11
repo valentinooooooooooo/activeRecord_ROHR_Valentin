@@ -19,9 +19,9 @@ public class Personne {
         return prenom;
     }
 
-    void setNom() {this.nom = nom;}
+    void setNom(String nom) {this.nom = nom;}
 
-    void setPrenom() {this.prenom = prenom;}
+    void setPrenom(String prenom) {this.prenom = prenom;}
 
     public Personne(String n, String p) {
         this.nom = n;
